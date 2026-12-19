@@ -181,9 +181,8 @@
     <div class="jumuah">
       <div>
         <strong>Jumu&rsquo;ah &middot; <span style="font-family:'Amiri',serif;">الجمعة</span></strong>
-        <p>Friday congregational prayer &mdash; khutbah begins at the time shown.</p>
+        <p>Friday congregational prayer &mdash; khutbah begins at 1:40pm</p>
       </div>
-      <div class="jtime" id="jumuahTime">1:40 PM</div>
     </div>
   </section>
 </main>
@@ -287,16 +286,12 @@
 
   function todaysEntries(now, tzH){
     var y = now.getFullYear(), mo = now.getMonth()+1, d = now.getDate();
-    var isFriday = now.getDay() === 5;
     todayMaghrib = maghribHours(y, mo, d, tzH);
     return PRAYERS.map(function(p){
       var entry = { key:p.key, name:p.name, ar:p.ar, note:"" };
       if (p.key === "maghrib"){
         entry.time = todayMaghrib;
         entry.note = "At sunset";
-      } else if (isFriday && p.key === "zuhr"){
-        entry.key = "jumuah"; entry.name = "Jumu'ah"; entry.ar = "الجمعة";
-        entry.time = manual.jumuah;
       } else {
         entry.time = manual[p.key];
       }
@@ -360,12 +355,12 @@
         '</div>';
     });
     $("schedule").innerHTML = html;
-    $("jumuahTime").textContent = fmtText(manual.jumuah);
   }
 
   render();
   setInterval(render, 1000);
 })();
 </script>
+<script data-goatcounter="https://masjidgul.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

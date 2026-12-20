@@ -174,15 +174,11 @@
 
   <section aria-labelledby="todayH">
     <h2 id="todayH">Today&rsquo;s prayers</h2>
-    <p class="sub">Times are set by the masjid, as posted on the board at Masjid Gul.
-      Maghrib is at sunset in Houston, so it moves a little each day.</p>
-
-
     <div class="schedule" id="schedule"><div class="row"><div class="pname">Fajr <span class="par">الفجر</span></div><div class="time">6:15 <small>AM</small></div></div><div class="row"><div class="pname">Zuhr <span class="par">الظهر</span></div><div class="time">1:00 <small>PM</small></div></div><div class="row"><div class="pname">Asr <span class="par">العصر</span></div><div class="time">4:15 <small>PM</small></div></div><div class="row"><div class="pname">Maghrib <span class="par">المغرب</span><span class="pnote">At sunset</span></div><div class="time">5:26 <small>PM</small></div></div><div class="row"><div class="pname">Isha <span class="par">العشاء</span></div><div class="time">7:15 <small>PM</small></div></div></div>
     <div class="jumuah">
       <div>
         <strong>Jumu&rsquo;ah &middot; <span style="font-family:'Amiri',serif;">الجمعة</span></strong>
-        <p>Friday congregational prayer &mdash; khutbah begins at 1:40pm</p>
+        <p id="jumuahText">Friday congregational prayer &mdash; khutbah begins at 1:40pm</p>
       </div>
     </div>
   </section>
@@ -215,6 +211,42 @@
     jumuah: 13 + 40/60    // 1:40 PM
   };
   var manual = Object.assign({}, POSTED);
+  // Prayer times are read from prayer-times.csv (same folder) when the
+  // page loads, so a time change is just editing that one file. POSTED
+  // above is only the fallback if the file cannot be loaded.
+  function parseTime(str){
+    var m = /^\s*(\d{1,2}):(\d{2})\s*([AaPp][Mm])\s*$/.exec(str || "");
+    if (!m) return null;
+    var h = +m[1] % 12 + (m[3].toLowerCase() === "pm" ? 12 : 0);
+    return h + (+m[2])/60;
+  }
+  function loadTimes(){
+    return fetch("prayer-times.csv").then(function(r){
+      if (!r.ok) return;
+      return r.text();
+    }).then(function(text){
+      if (!text) return;
+      text.split(/\r?\n/).forEach(function(line){
+        var parts = line.split(",");
+        if (parts.length < 2) return;
+        var key = parts[0].trim().toLowerCase();
+        var val = parts[1].trim();
+        if (key === "maghrib") return; // Maghrib is always sunset, see below
+        var t = parseTime(val);
+        if (t === null) return;
+        if (key === "jumuah"){
+          POSTED.jumuah = t;
+          var jt = $("jumuahText");
+          if (jt) jt.textContent = "Friday congregational prayer \u2014 khutbah begins at " +
+            (function(){ var h = Math.floor(t), m = Math.round((t-h)*60);
+              var ap = h >= 12 ? "pm" : "am"; var h12 = h % 12; if (h12 === 0) h12 = 12;
+              return h12 + ":" + (m < 10 ? "0" : "") + m + ap; })();
+        } else if (manual.hasOwnProperty(key)){
+          manual[key] = t;
+        }
+      });
+    }).catch(function(){ /* keep the fallback times */ });
+  }
   var PRAYERS = [
     { key:"fajr",    name:"Fajr",    ar:"الفجر" },
     { key:"zuhr",    name:"Zuhr",    ar:"الظهر" },
@@ -358,8 +390,10 @@
     $("schedule").innerHTML = html;
   }
 
-  render();
-  setInterval(render, 1000);
+  loadTimes().then(function(){
+    render();
+    setInterval(render, 1000);
+  });
 })();
 </script>
 <script data-goatcounter="https://masjidgul.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

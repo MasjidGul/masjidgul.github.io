@@ -2,7 +2,7 @@
 
 One-page prayer-times website for **Masjid Gul, 14366 Memorial Dr, Houston, TX 77079**.
 
-Live site: https://masjidgul.github.io/
+Live site: https://masjid-gul.org/
 
 ## What's in this repo
 

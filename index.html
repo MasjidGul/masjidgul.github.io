@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Masjid Gul — Prayer Times</title>
-<meta name="description" content="Prayer times for Masjid Gul in Houston, Texas: Fajr 6:15 AM, Dhuhr 1:00 PM, Asr 4:15 PM, Maghrib at sunset, Isha 7:15 PM. Jumu'ah congregational prayer, khutbah begins at 1:40pm." />
+<meta name="description" content="Prayer times for Masjid Gul in Houston, Texas: Fajr 6:30 AM, Dhuhr 1:00 PM, Asr 4:15 PM, Maghrib at sunset, Isha 7:15 PM. Jumu'ah congregational prayer, khutbah begins at 1:40pm." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -186,7 +186,7 @@
 
   <section aria-labelledby="todayH">
     <h2 id="todayH">Today&rsquo;s prayers</h2>
-    <div class="schedule" id="schedule"><div class="row"><div class="pname">Fajr <span class="par">الفجر</span></div><div class="time">6:15 <small>AM</small></div></div><div class="row"><div class="pname">Zuhr <span class="par">الظهر</span></div><div class="time">1:00 <small>PM</small></div></div><div class="row"><div class="pname">Asr <span class="par">العصر</span></div><div class="time">4:15 <small>PM</small></div></div><div class="row"><div class="pname">Maghrib <span class="par">المغرب</span><span class="pnote">At sunset</span></div><div class="time">5:26 <small>PM</small></div></div><div class="row"><div class="pname">Isha <span class="par">العشاء</span></div><div class="time">7:15 <small>PM</small></div></div></div>
+    <div class="schedule" id="schedule"><div class="row"><div class="pname">Fajr <span class="par">الفجر</span></div><div class="time">6:30 <small>AM</small></div></div><div class="row"><div class="pname">Zuhr <span class="par">الظهر</span></div><div class="time">1:00 <small>PM</small></div></div><div class="row"><div class="pname">Asr <span class="par">العصر</span></div><div class="time">4:15 <small>PM</small></div></div><div class="row"><div class="pname">Maghrib <span class="par">المغرب</span><span class="pnote">At sunset</span></div><div class="time">5:26 <small>PM</small></div></div><div class="row"><div class="pname">Isha <span class="par">العشاء</span></div><div class="time">7:15 <small>PM</small></div></div></div>
     <div class="jumuah">
       <div>
         <strong>Jumu&rsquo;ah &middot; <span style="font-family:'Amiri',serif;">الجمعة</span></strong>
@@ -197,11 +197,8 @@
 
   <section class="contact" aria-labelledby="contactH">
     <h2 id="contactH">Contact us</h2>
-    <p class="sub">Send a message to the masjid at <a href="mailto:info@masjid-gul.org">info@masjid-gul.org</a>.</p>
     <form action="https://formspree.io/f/mdezwdnb" method="POST">
       <input type="hidden" name="_subject" value="Message from Masjid Gul website">
-      <label for="cname">Your name</label>
-      <input id="cname" name="name" type="text" required autocomplete="name">
       <label for="cemail">Your email</label>
       <input id="cemail" name="email" type="email" required autocomplete="email">
       <label for="cmessage">Message</label>
@@ -231,7 +228,7 @@
   // Maghrib = sunset matches the board.
   var HOUSTON = { lat:29.7711, lng:-95.6001, tz:"America/Chicago" };
   var POSTED = {
-    fajr:   6  + 15/60,   // 6:15 AM
+    fajr:   6  + 30/60,   // 6:30 AM
     zuhr:   13 + 0/60,    // 1:00 PM
     asr:    16 + 15/60,   // 4:15 PM
     isha:   19 + 15/60,   // 7:15 PM

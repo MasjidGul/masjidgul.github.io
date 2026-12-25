@@ -186,7 +186,7 @@
 
   <section aria-labelledby="todayH">
     <h2 id="todayH">Today&rsquo;s prayers</h2>
-    <div class="schedule" id="schedule"><div class="row"><div class="pname">Fajr <span class="par">الفجر</span></div><div class="time">6:30 <small>AM</small></div></div><div class="row"><div class="pname">Zuhr <span class="par">الظهر</span></div><div class="time">1:00 <small>PM</small></div></div><div class="row"><div class="pname">Asr <span class="par">العصر</span></div><div class="time">4:15 <small>PM</small></div></div><div class="row"><div class="pname">Maghrib <span class="par">المغرب</span><span class="pnote">At sunset</span></div><div class="time">5:26 <small>PM</small></div></div><div class="row"><div class="pname">Isha <span class="par">العشاء</span></div><div class="time">7:15 <small>PM</small></div></div></div>
+    <div class="schedule" id="schedule"><div class="row"><div class="pname">Loading prayer times…</div></div></div>
     <div class="jumuah">
       <div>
         <strong>Jumu&rsquo;ah &middot; <span style="font-family:'Amiri',serif;">الجمعة</span></strong>
@@ -228,16 +228,16 @@
   // Maghrib = sunset matches the board.
   var HOUSTON = { lat:29.7711, lng:-95.6001, tz:"America/Chicago" };
   var POSTED = {
-    fajr:   6  + 30/60,   // 6:30 AM
-    zuhr:   13 + 0/60,    // 1:00 PM
-    asr:    16 + 15/60,   // 4:15 PM
-    isha:   19 + 15/60,   // 7:15 PM
-    jumuah: 13 + 40/60    // 1:40 PM
+    fajr: null,
+    zuhr: null,
+    asr: null,
+    isha: null,
+    jumuah: null
   };
-  var manual = Object.assign({}, POSTED);
+  var manual = Object.assign({}, POSTED); var timesLoaded = false;
   // Prayer times are read from prayer-times.csv (same folder) when the
   // page loads, so a time change is just editing that one file. POSTED
-  // above is only the fallback if the file cannot be loaded.
+  // above starts empty; if the file cannot be loaded, an error is shown.
   function parseTime(str){
     var m = /^\s*(\d{1,2}):(\d{2})\s*([AaPp][Mm])\s*$/.exec(str || "");
     if (!m) return null;
@@ -269,7 +269,7 @@
           manual[key] = t;
         }
       });
-    }).catch(function(){ /* keep the fallback times */ });
+    }).then(function(){ if (manual.fajr !== null && manual.zuhr !== null && manual.asr !== null && manual.isha !== null && POSTED.jumuah !== null) timesLoaded = true; return timesLoaded; }).catch(function(){ return false; });
   }
   var PRAYERS = [
     { key:"fajr",    name:"Fajr",    ar:"الفجر" },
@@ -414,9 +414,9 @@
     $("schedule").innerHTML = html;
   }
 
-  loadTimes().then(function(){
-    render();
-    setInterval(render, 1000);
+  loadTimes().then(function(loaded){
+    if (loaded) { render(); setInterval(render, 1000); } else { $("schedule").innerHTML = '<div class="row"><div class="pname">Prayer times could not be loaded. Please reload the page.</div></div>'; }
+    // (rendering starts only after the CSV loads, in the branch above)
   });
 })();
 </script>
